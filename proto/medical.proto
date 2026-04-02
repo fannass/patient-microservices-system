@@ -1,0 +1,28 @@
+syntax = "proto3";
+
+package medical;
+
+service MedicalService {
+  rpc GetMedicalRecord (GetMedicalRecordRequest) returns (GetMedicalRecordResponse);
+  rpc CheckMedicalRecordExists (CheckMedicalRecordExistsRequest) returns (CheckMedicalRecordExistsResponse);
+}
+
+message GetMedicalRecordRequest {
+  string patient_id = 1;
+}
+
+message GetMedicalRecordResponse {
+  string patient_id = 1;
+  string diagnosis = 2;
+  string notes = 3;
+  string created_at = 4;
+  string updated_at = 5;
+}
+
+message CheckMedicalRecordExistsRequest {
+  string patient_id = 1;
+}
+
+message CheckMedicalRecordExistsResponse {
+  bool exists = 1;
+}

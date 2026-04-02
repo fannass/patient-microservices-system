@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Patient Management UI</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Patient Management System</h1>
+
+      <section class="card">
+        <h2>Patient Registration</h2>
+        <form action="/register" method="post" class="form-grid">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" required />
+
+          <label for="birth_date">Birth Date</label>
+          <input id="birth_date" name="birth_date" type="date" required />
+
+          <label for="address">Address</label>
+          <input id="address" name="address" type="text" required />
+
+          <button type="submit">Register Patient</button>
+        </form>
+
+        <% if (successMessage) { %>
+          <p class="message"><%= successMessage %></p>
+        <% } %>
+
+        <% if (queueMessage) { %>
+          <p class="message"><%= queueMessage %></p>
+        <% } %>
+
+        <% if (errorMessage) { %>
+          <p class="error"><%= errorMessage %></p>
+        <% } %>
+      </section>
+
+      <section class="card">
+        <h2>Patient List</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Birth Date</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% if (patients.length === 0) { %>
+              <tr>
+                <td colspan="4">No patient data available</td>
+              </tr>
+            <% } %>
+
+            <% patients.forEach((patient) => { %>
+              <tr>
+                <td><%= patient.patient_id %></td>
+                <td><%= patient.name %></td>
+                <td><%= patient.birth_date %></td>
+                <td>
+                  <a href="/patient/<%= patient.patient_id %>" class="button-link">View Detail</a>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </body>
+</html>

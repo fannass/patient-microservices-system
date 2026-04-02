@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Patient Detail</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Patient Detail</h1>
+
+      <section class="card">
+        <% if (patient) { %>
+          <div class="detail-box">
+            <p><strong>Patient ID:</strong> <%= patient.patient_id %></p>
+            <p><strong>Name:</strong> <%= patient.name %></p>
+            <p><strong>Birth Date:</strong> <%= patient.birth_date %></p>
+          </div>
+
+          <div class="actions">
+            <a href="/patient/<%= patient.patient_id %>/medical" class="button-link">Check Medical Record</a>
+            <a href="/" class="button-link">Back to List</a>
+          </div>
+
+          <section class="card sub-card">
+            <h2>Medical Record Section</h2>
+            <p>
+              Medical Record Status:
+              <strong><%= medicalStatus || 'NOT CHECKED' %></strong>
+            </p>
+
+            <% if (statusMessage) { %>
+              <p class="message"><%= statusMessage %></p>
+            <% } %>
+
+            <% if (medicalRecord) { %>
+              <div class="detail-box">
+                <p><strong>Diagnosis:</strong> <%= medicalRecord.diagnosis %></p>
+                <p><strong>Notes:</strong> <%= medicalRecord.notes %></p>
+              </div>
+            <% } %>
+          </section>
+
+          <section class="card sub-card">
+            <h2>RabbitMQ Status Section</h2>
+            <p>Event sent to queue</p>
+            <a href="/patient/<%= patient.patient_id %>/medical" class="button-link">Check Medical Record Status</a>
+          </section>
+        <% } else { %>
+          <p class="error"><%= errorMessage || 'Patient not found' %></p>
+          <a href="/" class="button-link">Back to List</a>
+        <% } %>
+
+        <% if (errorMessage && patient) { %>
+          <p class="error"><%= errorMessage %></p>
+        <% } %>
+      </section>
+    </main>
+  </body>
+</html>

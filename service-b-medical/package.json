@@ -1,0 +1,16 @@
+{
+  "name": "service-b-medical",
+  "version": "1.0.0",
+  "main": "src/grpc/server.js",
+  "scripts": {
+    "start:grpc": "node src/grpc/server.js",
+    "start:worker": "node src/mq/consumer.js"
+  },
+  "dependencies": {
+    "@grpc/grpc-js": "^1.10.9",
+    "@grpc/proto-loader": "^0.7.13",
+    "amqplib": "^0.10.5",
+    "dotenv": "^16.4.5",
+    "sqlite3": "^5.1.7"
+  }
+}
